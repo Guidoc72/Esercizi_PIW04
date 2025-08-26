@@ -1,4 +1,4 @@
-package it.akt;
+package src;
 
 public class Program {
 
