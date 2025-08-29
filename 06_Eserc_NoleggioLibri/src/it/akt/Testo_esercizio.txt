@@ -1,0 +1,9 @@
+Esercizio 6: Biblioteca Semplice con Utenti e Prestiti
+Sviluppa un sistema minimale per una biblioteca che gestisce Libri, Utenti e le Operazioni di Prestito. 
+Un utente può prendere in prestito più libri, e un libro può essere prestato a utenti diversi nel tempo 
+(ma solo uno alla volta).
+
+L'esercizio può essere svolto con la peristenza dei dati. Potete quindi creare le vostre tabelle e 
+implementare l'uso del Database. Ricordatevi di inclduere il connettore Oracle JDBC.
+Buon lavoro!
+
