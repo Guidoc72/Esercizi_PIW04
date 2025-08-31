@@ -1,10 +1,44 @@
 package it.akt;
 
 import java.time.LocalDate;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.SQLException;
+import java.sql.Statement;
 
 public class Program {
 
-	public static void main(String[] args) {
+	    // Parametri di connessione al tuo database Oracle
+		//private static final String MySQL_HOST = "jdbc:mysql://localhost:3306/libreiria?serverTimezone=UTC";
+	    //private static final String HOST = "jdbc:oracle:thin:@localhost:1521/ORCLPDB";
+	    //private static final String USER = "LibreriaUser";
+	    //private static final String PASS = "1234"; 
+		
+		//Connection string per DB AKT
+
+	private static final String HOST = "jdbc:oracle:thin:@2.47.57.110:1521:orcl";
+    private static final String USER = "USER13";	    
+    private static final String PASS = "AKT13";
+
+	  	public static void main(String[] args) {
+	        // La connessione, lo statement e il ResultSet sono risorse che devono essere chiuse.
+	        // try-with-resources (introdotto in Java 7) assicura che vengano chiuse automaticamente.
+	        try (Connection conn = DriverManager.getConnection(HOST, USER, PASS);
+	             Statement stmt = conn.createStatement()) {
+
+	            System.out.println("Connessione al database riuscita!");
+	            System.out.println();
+	            conn.close();
+
+	        } catch (SQLException e) {
+	            // Gestione delle eccezioni SQL (es. connessione fallita, query errata)
+	            System.err.println("Errore SQL: " + e.getMessage());
+	            e.printStackTrace();
+	        } catch (Exception e) {
+	            // Gestione di altre eccezioni generiche
+	            System.err.println("Si è verificato un errore inatteso: " + e.getMessage());
+	            e.printStackTrace();
+	        }
 		
 		Biblioteca biblioteca = new Biblioteca ();
 		
